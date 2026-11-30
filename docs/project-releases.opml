@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Ian Alloway’s project releases</title>
+  </head>
+  <body>
+    <outline text="Evaluation and agent tools">
+      <outline type="rss" text="JuryRig" xmlUrl="https://github.com/ianalloway/juryrig/releases.atom" htmlUrl="https://github.com/ianalloway/juryrig/releases"/>
+      <outline type="rss" text="SpendAudit" xmlUrl="https://github.com/ianalloway/spendaudit/releases.atom" htmlUrl="https://github.com/ianalloway/spendaudit/releases"/>
+      <outline type="rss" text="SOLVENT" xmlUrl="https://github.com/ianalloway/solvent-agent/releases.atom" htmlUrl="https://github.com/ianalloway/solvent-agent/releases"/>
+    </outline>
+    <outline text="Libraries and utilities">
+      <outline type="rss" text="nba-edge" xmlUrl="https://github.com/ianalloway/nba-ratings/releases.atom" htmlUrl="https://github.com/ianalloway/nba-ratings/releases"/>
+      <outline type="rss" text="kelly-js" xmlUrl="https://github.com/ianalloway/kelly-js/releases.atom" htmlUrl="https://github.com/ianalloway/kelly-js/releases"/>
+      <outline type="rss" text="matrix-rain" xmlUrl="https://github.com/ianalloway/matrix-rain/releases.atom" htmlUrl="https://github.com/ianalloway/matrix-rain/releases"/>
+      <outline type="rss" text="EVM Sentry" xmlUrl="https://github.com/ianalloway/evm-sentry/releases.atom" htmlUrl="https://github.com/ianalloway/evm-sentry/releases"/>
+    </outline>
+  </body>
+</opml>
