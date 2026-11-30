@@ -88,6 +88,8 @@ You can run SOLVENT’s simulated business and JuryRig’s judge audit in your b
 
 ## Libraries and tools
 
+Follow new releases of JuryRig, SpendAudit, SOLVENT, nba-edge, kelly-js, matrix-rain, and EVM Sentry in your feed reader. [Download the OPML subscription list](https://raw.githubusercontent.com/ianalloway/ianalloway/main/docs/project-releases.opml) and import it using your reader’s OPML import option.
+
 | Area | Projects |
 |---|---|
 | Sports libraries & experiments | [nba-ratings / nba-edge](https://github.com/ianalloway/nba-ratings) — ratings and probability · [kelly-js](https://github.com/ianalloway/kelly-js) — odds and stake math · [sports-betting-ml](https://github.com/ianalloway/sports-betting-ml) — synthetic training demo |
