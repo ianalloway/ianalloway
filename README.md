@@ -32,6 +32,12 @@ You can run SOLVENT’s simulated business and JuryRig’s judge audit in your b
 
 ## Featured work
 
+Start with the project that matches what you want to evaluate:
+
+- **LLM evaluation:** [juryrig](https://github.com/ianalloway/juryrig), with a network-free audit demo.
+- **Agent spending controls:** [SOLVENT](https://github.com/ianalloway/solvent-agent), with an offline business-loop simulation.
+- **Reproducible research:** [SpendAudit](https://github.com/ianalloway/spendaudit), with data, model responses, and a table-reproduction command.
+
 ### [SOLVENT](https://github.com/ianalloway/solvent-agent): an agent that has to stay solvent
 
 **Problem:** an agent that can spend money needs pricing, a margin gate, and an auditable ledger.
@@ -42,7 +48,7 @@ You can run SOLVENT’s simulated business and JuryRig’s judge audit in your b
 
 **What you can inspect:** the offline demo runs earn → fulfil → spend → P&L with no API keys. Its dollar figures are simulated, not production revenue. Stripe test mode is the default payment rail. Guardrails include per-job budget envelopes and a human-approval hook.
 
-`pip install solvent-agent && solvent` · [Try it in the browser](https://huggingface.co/spaces/ianalloway/solvent-agent-demo) · [Run the demo](https://github.com/ianalloway/solvent-agent#-quick-start) · [Dashboard preview](https://github.com/ianalloway/solvent-agent/blob/main/docs/dashboard.png) · [Security model](https://github.com/ianalloway/solvent-agent/blob/main/SECURITY.md)
+`pip install solvent-agent && solvent --no-onboard` · [Try it in the browser](https://huggingface.co/spaces/ianalloway/solvent-agent-demo) · [Run the demo](https://github.com/ianalloway/solvent-agent#-quick-start) · [Dashboard preview](https://github.com/ianalloway/solvent-agent/blob/main/docs/dashboard.png) · [Security model](https://github.com/ianalloway/solvent-agent/blob/main/SECURITY.md)
 
 ### [JuryRig](https://github.com/ianalloway/juryrig): audit the LLM judge before you trust it
 
@@ -74,7 +80,7 @@ You can run SOLVENT’s simulated business and JuryRig’s judge audit in your b
 
 **[AI Advantage Sports](https://github.com/ianalloway/ai-advantage)**: a deployed React / TypeScript product for odds, Kelly-based stake sizing, calibration views, and portfolio risk, with server-side Stripe entitlement handlers. The related training demo uses synthetic data; its metrics are not evidence of live betting returns. [Live product](https://aiadvantagesports.com) · [Case study](docs/case-study-ai-advantage.md) · [Screenshot](https://github.com/ianalloway/ai-advantage/blob/main/screenshot.png)
 
-**[openclaw-skills](https://github.com/ianalloway/openclaw-skills)**: 17 tested, installable skills for the [OpenClaw](https://github.com/openclaw/openclaw) assistant covering sports analytics, market data, and LLM-judge auditing with juryrig. Three are published on ClawHub.
+**[openclaw-skills](https://github.com/ianalloway/openclaw-skills)**: 17 tested, installable skills for the [OpenClaw](https://github.com/openclaw/openclaw) assistant covering sports analytics, market data, and LLM-judge auditing with juryrig. Published skills include [judge-audit on ClawHub](https://clawhub.ai/ianalloway/skills/judge-audit).
 
 ---
 
@@ -124,19 +130,6 @@ Writing: [The browser is the real agent benchmark](https://allowayai.substack.co
 ---
 
 [GitHub activity](https://github.com/ianalloway?tab=overview)
-
-<details>
-<summary>One more thing: the SOLVENT meme</summary>
-
-<div align="center">
-
-<img src="./solvent_meme.png" width="480" alt="Other agents vs SOLVENT meme" />
-
-*other agents can spend money · SOLVENT gates spend on margin*
-
-</div>
-
-</details>
 
 ---
 
