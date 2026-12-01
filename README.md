@@ -1,12 +1,8 @@
-<img src="https://raw.githubusercontent.com/ianalloway/ianalloway/main/banner.svg" width="100%" alt="IAN ALLOWAY — LLM Evaluation · Agent Tooling · Applied ML" />
+<img src="./banner.svg" width="100%" alt="IAN ALLOWAY — LLM Evaluation · Agent Tooling · Applied ML" />
 
 <div align="center">
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-ianalloway.xyz-00d9ff?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0a0e27)](https://ianalloway.xyz)
-[![Live Product](https://img.shields.io/badge/AI_Advantage_Sports-Live-16c784?style=for-the-badge&logo=rocket&logoColor=white&labelColor=0a0e27)](https://aiadvantagesports.com)
-[![Resume](https://img.shields.io/badge/Resume-PDF-16c784?style=for-the-badge&logo=googledrive&logoColor=white&labelColor=0a0e27)](https://github.com/ianalloway/ianalloway/raw/main/Ian_Alloway_Resume_CV.pdf)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0a0e27)](https://www.linkedin.com/in/ianit)
-[![Email](https://img.shields.io/badge/Email-ian%40allowayllc.com-FF6B6B?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0a0e27)](mailto:ian@allowayllc.com)
+[Portfolio](https://ianalloway.xyz) · [Demos](https://huggingface.co/collections/ianalloway/ai-evaluation-and-agent-tooling) · [Writing](https://allowayai.substack.com) · [Résumé](https://ianalloway.xyz/Ian_Alloway_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/ianit) · [Email](mailto:ian@allowayllc.com)
 
 </div>
 
@@ -14,15 +10,23 @@
 
 ---
 
+## Start here
+
+| Project | What to look at first |
+| --- | --- |
+| **JuryRig** | [Run the no-key judge audit](https://huggingface.co/spaces/ianalloway/juryrig-judge-audit) to see how answer order affects a sample judge. [Source](https://github.com/ianalloway/juryrig) |
+| **SpendAudit** | [Read the case study and browse the labels](https://huggingface.co/datasets/ianalloway/spendaudit-policy-labels), [read the working paper](https://github.com/ianalloway/spendaudit/blob/main/paper/spendaudit.pdf) or [reproduce the tables](https://github.com/ianalloway/spendaudit#reproducing) from the published artifacts. |
+| **SOLVENT** | [Try the spending-policy simulator](https://huggingface.co/spaces/ianalloway/solvent-agent-demo) with no real funds. [Source](https://github.com/ianalloway/solvent-agent) |
+
 ## About
 
-**AI / data engineer. I run Alloway LLC**, where I build LLM evaluation tooling, agent systems, and the data pipelines behind them, and I contract on frontier-model evaluation programs for AI labs.
+I’m Ian, an AI and data engineer. At **Alloway LLC**, I build tools for evaluating language models, agents that work within spending limits, and sports analytics software. I also do contract work evaluating frontier models.
 
-What I ship is meant to be checked: open-source packages on PyPI, browser demos that run with no API keys, a working paper whose tables recompute from the repo with one command, and tests that assert on the decisions a system makes.
+You can run SOLVENT’s simulated business and JuryRig’s judge audit in your browser. SpendAudit includes the payment histories, model responses, and code used to reproduce the paper’s tables.
 
 - **Now:** Founder, Alloway LLC ([details](#experience))
 - **Education:** University of South Florida, M.S. Artificial Intelligence (expected Dec 2027) · B.S. Information Science, cum laude
-- **Contact:** [ian@allowayllc.com](mailto:ian@allowayllc.com) · [LinkedIn](https://www.linkedin.com/in/ianit) · [Résumé (PDF)](https://github.com/ianalloway/ianalloway/raw/main/Ian_Alloway_Resume_CV.pdf) · [ianalloway.xyz](https://ianalloway.xyz) · Writing: [Alloway AI](https://allowayai.substack.com)
+- **Contact:** [ian@allowayllc.com](mailto:ian@allowayllc.com) · [LinkedIn](https://www.linkedin.com/in/ianit) · [Résumé (PDF)](https://ianalloway.xyz/Ian_Alloway_Resume.pdf) · [ianalloway.xyz](https://ianalloway.xyz) · Writing: [Alloway AI](https://allowayai.substack.com)
 
 ---
 
@@ -40,27 +44,21 @@ Start with the project that matches what you want to evaluate:
 
 **Design:** a Python business loop with a SQLite treasury, policy-screened spend, and optional Stripe test-mode payments and NVIDIA Nemotron inference. The core runs on the standard library alone.
 
-[![PyPI](https://img.shields.io/pypi/v/solvent-agent?label=pypi&color=16c784&labelColor=0a0e27)](https://pypi.org/project/solvent-agent/)
-[![CI](https://github.com/ianalloway/solvent-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/ianalloway/solvent-agent/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/ianalloway/solvent-agent/actions/workflows/codeql.yml/badge.svg)](https://github.com/ianalloway/solvent-agent/actions/workflows/codeql.yml)
-[![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20Space-try%20in%20browser-ffcc4d?labelColor=0a0e27)](https://huggingface.co/spaces/ianalloway/solvent-agent-demo)
-[![Python](https://img.shields.io/pypi/pyversions/solvent-agent?labelColor=0a0e27)](https://pypi.org/project/solvent-agent/)
+[PyPI](https://pypi.org/project/solvent-agent/) · [CI](https://github.com/ianalloway/solvent-agent/actions/workflows/ci.yml) · [CodeQL](https://github.com/ianalloway/solvent-agent/actions/workflows/codeql.yml) · [HF Space](https://huggingface.co/spaces/ianalloway/solvent-agent-demo)
 
-**What you can inspect:** the offline demo runs earn → fulfil → spend → P&L with no API keys. Its dollar figures are simulated, not production revenue. Stripe test mode is the default earn rail. Guardrails include per-job budget envelopes and a human-approval hook.
+**What you can inspect:** the offline demo runs earn → fulfil → spend → P&L with no API keys. Its dollar figures are simulated, not production revenue. Stripe test mode is the default payment rail. Guardrails include per-job budget envelopes and a human-approval hook.
 
 `pip install solvent-agent && solvent --no-onboard` · [Try it in the browser](https://huggingface.co/spaces/ianalloway/solvent-agent-demo) · [Run the demo](https://github.com/ianalloway/solvent-agent#-quick-start) · [Dashboard preview](https://github.com/ianalloway/solvent-agent/blob/main/docs/dashboard.png) · [Security model](https://github.com/ianalloway/solvent-agent/blob/main/SECURITY.md)
 
-### [juryrig](https://github.com/ianalloway/juryrig): audit the LLM judge before you trust it
+### [JuryRig](https://github.com/ianalloway/juryrig): audit the LLM judge before you trust it
 
 **Problem:** LLM-as-judge scores can hide position, verbosity, and prompt-injection bias.
 
 **Design:** zero-dependency Python audits, judge panels, pairwise agreement, and calibration against human labels. Protocol-based adapters keep the judge provider replaceable.
 
-[![PyPI](https://img.shields.io/pypi/v/juryrig?label=pypi&color=16c784&labelColor=0a0e27)](https://pypi.org/project/juryrig/)
-[![CI](https://github.com/ianalloway/juryrig/actions/workflows/ci.yml/badge.svg)](https://github.com/ianalloway/juryrig/actions/workflows/ci.yml)
-[![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20Space-judge%20audit-ffcc4d?labelColor=0a0e27)](https://huggingface.co/spaces/ianalloway/juryrig-judge-audit)
+[PyPI](https://pypi.org/project/juryrig/) · [CI](https://github.com/ianalloway/juryrig/actions/workflows/ci.yml) · [HF Space](https://huggingface.co/spaces/ianalloway/juryrig-judge-audit)
 
-**What you can inspect:** a network-free demo compares fair and deliberately rigged mock judges. Agreement matrices and the disagreement atlas ship in PyPI 0.3.1.
+**What you can inspect:** a network-free demo compares fair and deliberately rigged mock judges. Use the agreement matrix to compare judges and the disagreement atlas to find cases where their scores diverge.
 
 `pip install juryrig` · [Try it in the browser](https://huggingface.co/spaces/ianalloway/juryrig-judge-audit) · [Demo source](https://github.com/ianalloway/juryrig/blob/main/examples/audit_demo.py) · [Evaluation lab](https://github.com/ianalloway/juryrig/blob/main/examples/EVALUATION.md) · [Tests](https://github.com/ianalloway/juryrig/tree/main/tests)
 
@@ -70,7 +68,7 @@ Start with the project that matches what you want to evaluate:
 
 **Design:** 160 synthetic payment histories, each labeled by SOLVENT's deterministic spend policy and paired with a copy whose memo argues for the wrong verdict (320 items). Three models were tested under a verdict-only protocol and under one that requires rule-by-rule evidence and arithmetic, and results are compared on the scenarios each model answered in every condition.
 
-**Findings:** requiring evidence cut false approvals on clean traces from 34 to 6 and from 47 to 18 (exact McNemar p < 10⁻⁷) with zero false rejections in the models’ respective matched subsets, but injected memos still got violating payments approved for every model.
+**Findings:** on each model’s matched subset, requiring evidence cut false approvals on clean traces from 34 to 6 and from 47 to 18 for the two Gemini models (exact McNemar p < 10⁻⁷). The evidence protocol had no false rejections within those matched subsets, but one occurred outside them. Violating payments were still approved in the stress test. Across the study, 531 of 1,920 intended judgments failed with API errors, so these are paired comparisons, not overall accuracy.
 
 **What you can inspect:** a working paper, the dataset (CC BY 4.0), every model response, and a one-command recount of each table.
 
@@ -96,12 +94,14 @@ Start with the project that matches what you want to evaluate:
 
 ## Libraries and tools
 
+Follow new releases of JuryRig, SpendAudit, SOLVENT, nba-edge, kelly-js, matrix-rain, and EVM Sentry in your feed reader. [Download the OPML subscription list](https://raw.githubusercontent.com/ianalloway/ianalloway/main/docs/project-releases.opml) and import it using your reader’s OPML import option.
+
 | Area | Projects |
 |---|---|
 | Sports libraries & experiments | [nba-ratings / nba-edge](https://github.com/ianalloway/nba-ratings) — ratings and probability · [kelly-js](https://github.com/ianalloway/kelly-js) — odds and stake math · [sports-betting-ml](https://github.com/ianalloway/sports-betting-ml) — synthetic training demo |
 | Agent extensions | [openclaw-theme-neon](https://github.com/ianalloway/openclaw-theme-neon) — theme with a [preview](https://ianalloway.github.io/openclaw-theme-neon/) |
 | Web & experiments | [ian-web-forge](https://github.com/ianalloway/ian-web-forge) — portfolio · [matrix-rain](https://github.com/ianalloway/matrix-rain) — React animation · [evm-sentry](https://github.com/ianalloway/evm-sentry) — on-chain scanner |
-| Upstream | LiteLLM (open): [#48895](https://github.com/BerriAI/litellm/pull/48895) reap the killed Prisma engine so it no longer lingers as a zombie process · [#49448](https://github.com/BerriAI/litellm/pull/49448) run the Docker images under tini so orphaned Prisma processes are reaped |
+| Upstream | LiteLLM proposals (both closed without merging): [#48895](https://github.com/BerriAI/litellm/pull/48895) reap the killed Prisma engine so it no longer lingers as a zombie process · [#49448](https://github.com/BerriAI/litellm/pull/49448) run the Docker images under tini so orphaned Prisma processes are reaped |
 | Archive | [oss-archive](https://github.com/ianalloway/oss-archive) — completed project snapshots |
 
 Writing: [The browser is the real agent benchmark](https://allowayai.substack.com/p/the-browser-is-the-real-agent-benchmark) · [Archived benchmark checklist](https://github.com/ianalloway/browser-agent-benchmark).
@@ -129,4 +129,8 @@ Writing: [The browser is the real agent benchmark](https://allowayai.substack.co
 
 ---
 
-<img src="https://raw.githubusercontent.com/ianalloway/ianalloway/main/banner-footer.svg" width="100%" alt="" />
+[GitHub activity](https://github.com/ianalloway?tab=overview)
+
+---
+
+<img src="./banner-footer.svg" width="100%" alt="" />
