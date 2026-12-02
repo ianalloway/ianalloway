@@ -6,23 +6,19 @@
 
 </div>
 
-[Featured work](#featured-work) · [Also building](#also-building) · [Experience](#experience) · [Libraries and tools](#libraries-and-tools) · [Interactive demos](#interactive-demos) · [Tech stack](#tech-stack)
-
----
-
 ## Start here
 
-| Project | What to look at first |
+| Project | Try it |
 | --- | --- |
-| **JuryRig** | [Run the no-key judge audit](https://huggingface.co/spaces/ianalloway/juryrig-judge-audit) to see how answer order affects a sample judge. [Source](https://github.com/ianalloway/juryrig) |
-| **SpendAudit** | [Read the case study and browse the labels](https://huggingface.co/datasets/ianalloway/spendaudit-policy-labels), [read the working paper](https://github.com/ianalloway/spendaudit/blob/main/paper/spendaudit.pdf) or [reproduce the tables](https://github.com/ianalloway/spendaudit#reproducing) from the published artifacts. |
-| **SOLVENT** | [Try the spending-policy simulator](https://huggingface.co/spaces/ianalloway/solvent-agent-demo) with no real funds. [Source](https://github.com/ianalloway/solvent-agent) |
+| **[JuryRig](https://github.com/ianalloway/juryrig)** | [Run the no-key judge audit](https://huggingface.co/spaces/ianalloway/juryrig-judge-audit) to see whether swapping two answers changes which one wins. [See sample output](https://github.com/ianalloway/juryrig#what-a-result-looks-like). |
+| **[SpendAudit](https://github.com/ianalloway/spendaudit)** | [Follow one payment through the audit](https://huggingface.co/datasets/ianalloway/spendaudit-policy-labels). Changing the memo made the model approve a payment the policy still rejected. [Read the paper](https://github.com/ianalloway/spendaudit/blob/main/paper/spendaudit.pdf) or [reproduce its tables](https://github.com/ianalloway/spendaudit#reproducing). |
+| **[SOLVENT](https://github.com/ianalloway/solvent-agent)** | [Run five simulated jobs](https://huggingface.co/spaces/ianalloway/solvent-agent-demo) and see why the agent quotes a higher price for the third job. [Watch the recorded run](https://github.com/ianalloway/solvent-agent/blob/main/docs/demo.gif). |
+
+[Featured work](#featured-work) · [Also building](#also-building) · [Experience](#experience) · [Libraries and tools](#libraries-and-tools) · [Interactive demos](#interactive-demos) · [Tech stack](#tech-stack)
 
 ## About
 
 I’m Ian, an AI and data engineer. At **Alloway LLC**, I build tools for evaluating language models, agents that work within spending limits, and sports analytics software. I also do contract work evaluating frontier models.
-
-You can run SOLVENT’s simulated business and JuryRig’s judge audit in your browser. SpendAudit includes the payment histories, model responses, and code used to reproduce the paper’s tables.
 
 - **Now:** Founder, Alloway LLC ([details](#experience))
 - **Education:** University of South Florida, M.S. Artificial Intelligence (expected Dec 2027) · B.S. Information Science, cum laude
@@ -31,12 +27,6 @@ You can run SOLVENT’s simulated business and JuryRig’s judge audit in your b
 ---
 
 ## Featured work
-
-Start with the project that matches what you want to evaluate:
-
-- **LLM evaluation:** [juryrig](https://github.com/ianalloway/juryrig), with a network-free audit demo.
-- **Agent spending controls:** [SOLVENT](https://github.com/ianalloway/solvent-agent), with an offline business-loop simulation.
-- **Reproducible research:** [SpendAudit](https://github.com/ianalloway/spendaudit), with data, model responses, and a table-reproduction command.
 
 ### [SOLVENT](https://github.com/ianalloway/solvent-agent): an agent that has to stay solvent
 
