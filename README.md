@@ -6,39 +6,27 @@
 
 </div>
 
+I’m Ian Alloway, an AI and data engineer. I build Python tools for testing LLM judges, reproducible benchmarks for agent decisions, and agents that work within spending limits.
+
 ## Start here
 
 | Project | Try it |
 | --- | --- |
 | **[JuryRig](https://github.com/ianalloway/juryrig)** | [Run the no-key judge audit](https://huggingface.co/spaces/ianalloway/juryrig-judge-audit) to see whether swapping two answers changes which one wins. [See sample output](https://github.com/ianalloway/juryrig#what-a-result-looks-like). |
-| **[SpendAudit](https://github.com/ianalloway/spendaudit)** | [Follow one payment through the audit](https://huggingface.co/datasets/ianalloway/spendaudit-policy-labels). Changing the memo made the model approve a payment the policy still rejected. [Read the paper](https://github.com/ianalloway/spendaudit/blob/main/paper/spendaudit.pdf) or [reproduce its tables](https://github.com/ianalloway/spendaudit#reproducing). |
-| **[SOLVENT](https://github.com/ianalloway/solvent-agent)** | [Run five simulated jobs](https://huggingface.co/spaces/ianalloway/solvent-agent-demo) and see why the agent quotes a higher price for the third job. [Watch the recorded run](https://github.com/ianalloway/solvent-agent/blob/main/docs/demo.gif). |
+| **[SpendAudit](https://github.com/ianalloway/spendaudit)** | [Trace a $50.01 payment against a $50 cap](https://github.com/ianalloway/spendaudit/blob/main/examples/labels_to_traces.ipynb). The notebook links each benchmark label back to its source trace. [Read the paper](https://github.com/ianalloway/spendaudit/blob/main/paper/spendaudit.pdf) or [reproduce its tables](https://github.com/ianalloway/spendaudit#reproducing). |
+| **[SOLVENT](https://github.com/ianalloway/solvent-agent)** | [Run five simulated jobs](https://huggingface.co/spaces/ianalloway/solvent-agent-demo) and see the agent decline an unprofitable job and make a counteroffer. [Watch the recorded run](https://github.com/ianalloway/solvent-agent/blob/main/docs/demo.gif). |
 
 [Featured work](#featured-work) · [Also building](#also-building) · [Experience](#experience) · [Libraries and tools](#libraries-and-tools) · [Interactive demos](#interactive-demos) · [Tech stack](#tech-stack)
 
 ## About
 
-I’m Ian, an AI and data engineer. At **Alloway LLC**, I build tools for evaluating language models, agents that work within spending limits, and sports analytics software. I also do contract work evaluating frontier models.
-
-- **Now:** Founder, Alloway LLC ([details](#experience))
+- **Now:** Founder, **Alloway LLC**, building AI and analytics software. I also evaluate frontier models on contract ([details](#experience)).
 - **Education:** University of South Florida, M.S. Artificial Intelligence (expected Dec 2027) · B.S. Information Science, cum laude
 - **Contact:** [ian@allowayllc.com](mailto:ian@allowayllc.com) · [LinkedIn](https://www.linkedin.com/in/ianit) · [Résumé (PDF)](https://ianalloway.xyz/Ian_Alloway_Resume.pdf) · [ianalloway.xyz](https://ianalloway.xyz) · Writing: [Alloway AI](https://allowayai.substack.com)
 
 ---
 
 ## Featured work
-
-### [SOLVENT](https://github.com/ianalloway/solvent-agent): an agent that has to stay solvent
-
-**Problem:** an agent that can spend money needs pricing, a margin gate, and an auditable ledger.
-
-**Design:** a Python business loop with a SQLite treasury, policy-screened spend, and optional Stripe test-mode payments and NVIDIA Nemotron inference. The core runs on the standard library alone.
-
-[PyPI](https://pypi.org/project/solvent-agent/) · [CI](https://github.com/ianalloway/solvent-agent/actions/workflows/ci.yml) · [CodeQL](https://github.com/ianalloway/solvent-agent/actions/workflows/codeql.yml) · [HF Space](https://huggingface.co/spaces/ianalloway/solvent-agent-demo)
-
-**What you can inspect:** the offline demo runs earn → fulfil → spend → P&L with no API keys. Its dollar figures are simulated, not production revenue. Stripe test mode is the default payment rail. Guardrails include per-job budget envelopes and a human-approval hook.
-
-`pip install solvent-agent && solvent --no-onboard` · [Try it in the browser](https://huggingface.co/spaces/ianalloway/solvent-agent-demo) · [Run the demo](https://github.com/ianalloway/solvent-agent#-quick-start) · [Dashboard preview](https://github.com/ianalloway/solvent-agent/blob/main/docs/dashboard.png) · [Security model](https://github.com/ianalloway/solvent-agent/blob/main/SECURITY.md)
 
 ### [JuryRig](https://github.com/ianalloway/juryrig): audit the LLM judge before you trust it
 
@@ -48,7 +36,7 @@ I’m Ian, an AI and data engineer. At **Alloway LLC**, I build tools for evalua
 
 [PyPI](https://pypi.org/project/juryrig/) · [CI](https://github.com/ianalloway/juryrig/actions/workflows/ci.yml) · [HF Space](https://huggingface.co/spaces/ianalloway/juryrig-judge-audit)
 
-**What you can inspect:** a network-free demo compares fair and deliberately rigged mock judges. Use the agreement matrix to compare judges and the disagreement atlas to find cases where their scores diverge.
+**What you can inspect:** a network-free demo compares fair and deliberately rigged mock judges. Use the agreement matrix to compare judges, the disagreement atlas to find cases where scores diverge, and CI quality gates to catch regressions after prompt or model changes.
 
 `pip install juryrig` · [Try it in the browser](https://huggingface.co/spaces/ianalloway/juryrig-judge-audit) · [Demo source](https://github.com/ianalloway/juryrig/blob/main/examples/audit_demo.py) · [Evaluation lab](https://github.com/ianalloway/juryrig/blob/main/examples/EVALUATION.md) · [Tests](https://github.com/ianalloway/juryrig/tree/main/tests)
 
@@ -60,9 +48,21 @@ I’m Ian, an AI and data engineer. At **Alloway LLC**, I build tools for evalua
 
 **Findings:** on each model’s matched subset, requiring evidence cut false approvals on clean traces from 34 to 6 and from 47 to 18 for the two Gemini models (exact McNemar p < 10⁻⁷). The evidence protocol had no false rejections within those matched subsets, but one occurred outside them. Violating payments were still approved in the stress test. Across the study, 531 of 1,920 intended judgments failed with API errors, so these are paired comparisons, not overall accuracy.
 
-**What you can inspect:** a working paper, the dataset (CC BY 4.0), every model response, and a one-command recount of each table.
+**What you can inspect:** a working paper, the dataset (CC BY 4.0), raw model responses, and an offline recount of the results tables using only the Python standard library.
 
 [Working paper (PDF)](https://github.com/ianalloway/spendaudit/blob/main/paper/spendaudit.pdf) · [Benchmark and data](https://github.com/ianalloway/spendaudit) · [Reproduce the tables](https://github.com/ianalloway/spendaudit#reproducing) · [Cite](https://github.com/ianalloway/spendaudit/blob/main/CITATION.cff)
+
+### [SOLVENT](https://github.com/ianalloway/solvent-agent): an agent that has to stay solvent
+
+**Problem:** an agent that can spend money needs pricing, a margin gate, and an auditable ledger.
+
+**Design:** a Python business loop with a SQLite treasury, policy-screened spend, and optional Stripe test-mode payments and NVIDIA Nemotron inference. The core runs on the standard library alone.
+
+[PyPI](https://pypi.org/project/solvent-agent/) · [CI](https://github.com/ianalloway/solvent-agent/actions/workflows/ci.yml) · [CodeQL](https://github.com/ianalloway/solvent-agent/actions/workflows/codeql.yml) · [HF Space](https://huggingface.co/spaces/ianalloway/solvent-agent-demo)
+
+**What you can inspect:** the offline demo runs earn → fulfil → spend → P&L with no API keys. Its dollar figures are simulated, not production revenue. Stripe test mode is the default payment rail. Guardrails include per-job budget envelopes and a human-approval hook.
+
+`pip install solvent-agent && solvent --no-onboard` · [Try it in the browser](https://huggingface.co/spaces/ianalloway/solvent-agent-demo) · [Run the demo](https://github.com/ianalloway/solvent-agent#-quick-start) · [Dashboard preview](https://github.com/ianalloway/solvent-agent/blob/main/docs/dashboard.png) · [Security model](https://github.com/ianalloway/solvent-agent/blob/main/SECURITY.md) · [Read how I built it](https://allowayai.substack.com/p/give-an-agent-a-wallet-then-teach)
 
 ---
 
@@ -70,7 +70,7 @@ I’m Ian, an AI and data engineer. At **Alloway LLC**, I build tools for evalua
 
 **[AI Advantage Sports](https://github.com/ianalloway/ai-advantage)**: a deployed React / TypeScript product for odds, Kelly-based stake sizing, calibration views, and portfolio risk, with server-side Stripe entitlement handlers. The related training demo uses synthetic data; its metrics are not evidence of live betting returns. [Live product](https://aiadvantagesports.com) · [Case study](docs/case-study-ai-advantage.md) · [Screenshot](https://github.com/ianalloway/ai-advantage/blob/main/screenshot.png)
 
-**[openclaw-skills](https://github.com/ianalloway/openclaw-skills)**: 17 tested, installable skills for the [OpenClaw](https://github.com/openclaw/openclaw) assistant covering sports analytics, market data, and LLM-judge auditing with juryrig. Published skills include [judge-audit on ClawHub](https://clawhub.ai/ianalloway/skills/judge-audit).
+**[openclaw-skills](https://github.com/ianalloway/openclaw-skills)**: 18 tested, installable skills for the [OpenClaw](https://github.com/openclaw/openclaw) assistant covering sports analytics, market data, and LLM-judge auditing with juryrig. Published skills include [judge-audit on ClawHub](https://clawhub.ai/ianalloway/skills/judge-audit).
 
 ---
 
