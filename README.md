@@ -6,7 +6,7 @@
 
 </div>
 
-I’m Ian Alloway, an AI and data engineer. I build tools to test how language models make decisions, from picking the better answer to approving a payment. I also build sports forecasting software.
+I’m Ian Alloway, an AI engineer and M.S. in Artificial Intelligence student at USF. I build tools to test LLM judges, verify agent actions, and make AI decisions reproducible.
 
 ## Start here
 
@@ -42,7 +42,7 @@ I tested whether three models could apply SOLVENT’s payment rules. Each of 160
 
 On clean memos, asking for evidence and arithmetic reduced false approvals from **34 to 6** for Gemini 3.1 Flash-Lite and **47 to 18** for Gemini 3.5 Flash-Lite. All three models still approved some violations when the memo urged them to. Of 1,920 planned judgments, 531 failed with API errors and one response was malformed. I compared only cases where the model returned a usable verdict in all four conditions.
 
-[Working paper (PDF)](https://github.com/ianalloway/spendaudit/blob/main/paper/spendaudit.pdf) · [Browse the labels](https://huggingface.co/datasets/ianalloway/spendaudit-policy-labels) · [Reproduce the tables](https://github.com/ianalloway/spendaudit#reproducing) · [Cite the release](https://github.com/ianalloway/spendaudit/releases/tag/v0.1.0)
+[Working paper (not peer reviewed)](https://ianalloway.xyz/papers/spendaudit/) · [Browse the labels](https://huggingface.co/datasets/ianalloway/spendaudit-policy-labels) · [Reproduce the tables](https://github.com/ianalloway/spendaudit#reproducing) · [Cite the release](https://github.com/ianalloway/spendaudit/releases/tag/v0.1.0)
 
 ### [SOLVENT](https://github.com/ianalloway/solvent-agent)
 
@@ -81,7 +81,7 @@ Follow new releases of JuryRig, SpendAudit, SOLVENT, nba-edge, kelly-js, matrix-
 | Sports libraries & experiments | [nba-ratings / nba-edge](https://github.com/ianalloway/nba-ratings) — ratings and probability · [kelly-js](https://github.com/ianalloway/kelly-js) — odds and stake math · [sports-betting-ml](https://github.com/ianalloway/sports-betting-ml) — synthetic training demo |
 | Agent extensions | [openclaw-theme-neon](https://github.com/ianalloway/openclaw-theme-neon) — theme with a [preview](https://ianalloway.github.io/openclaw-theme-neon/) |
 | Web & experiments | [ian-web-forge](https://github.com/ianalloway/ian-web-forge) — portfolio · [matrix-rain](https://github.com/ianalloway/matrix-rain) — React animation · [evm-sentry](https://github.com/ianalloway/evm-sentry) — on-chain scanner |
-| Upstream | LiteLLM proposals (both closed without merging): [#48895](https://github.com/BerriAI/litellm/pull/48895) reap the killed Prisma engine so it no longer lingers as a zombie process · [#49448](https://github.com/BerriAI/litellm/pull/49448) run the Docker images under tini so orphaned Prisma processes are reaped |
+| Upstream | OpenClaw: [#230355](https://github.com/openclaw/openclaw/pull/230355) credits me as co-author for plugin-install diagnostics (open; not merged). LiteLLM proposals (both closed without merging): [#48895](https://github.com/BerriAI/litellm/pull/48895) reap the killed Prisma engine so it no longer lingers as a zombie process · [#49448](https://github.com/BerriAI/litellm/pull/49448) run the Docker images under tini so orphaned Prisma processes are reaped |
 | Archive | [oss-archive](https://github.com/ianalloway/oss-archive) — completed project snapshots |
 
 Writing: [The browser is the real agent benchmark](https://allowayai.substack.com/p/the-browser-is-the-real-agent-benchmark) · [Archived benchmark checklist](https://github.com/ianalloway/browser-agent-benchmark).
